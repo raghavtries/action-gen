@@ -1,0 +1,49 @@
+<!-- torque arm pushing cube with camera -->
+<mujoco model="push">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast"/>
+  <default>
+    <joint damping="1" armature="0.02"/>
+    <geom type="capsule" density="1000" rgba="0.75 0.75 0.8 1" friction="0.6 0.005 0.0001"/>
+  </default>
+  <worldbody>
+    <light pos="0.4 0 2" dir="0 0 -1"/>
+    <geom type="plane" size="2 2 0.1" rgba="0.3 0.3 0.3 1"/>
+    <body name="table" pos="0.5 0 0.1">
+      <geom type="box" size="0.25 0.35 0.1" rgba="0.55 0.4 0.3 1"/>
+    </body>
+    <body name="cube" pos="0.45 0 0.23">
+      <freejoint name="cube"/>
+      <geom name="cube_geom" type="box" size="0.03 0.03 0.03" mass="0.1" rgba="0.2 0.6 0.9 1"/>
+    </body>
+    <site name="goal" pos="0.55 0.1 0.201" size="0.03 0.001" type="cylinder" rgba="0 1 0 0.6"/>
+    <camera name="cam" pos="1.15 0 0.75" xyaxes="0 1 0 -0.55 0 0.83" fovy="50"/>
+    <body name="base" pos="0 0 0.1" gravcomp="1">
+      <geom type="cylinder" size="0.06 0.1" rgba="0.2 0.2 0.25 1"/>
+      <body name="l1" pos="0 0 0.1" gravcomp="1">
+        <joint name="yaw" axis="0 0 1" range="-1.6 1.6"/>
+        <geom fromto="0 0 0 0 0 0.12" size="0.04"/>
+        <body name="l2" pos="0 0 0.12" gravcomp="1">
+          <joint name="shoulder" axis="0 1 0" range="-0.3 2.0"/>
+          <geom fromto="0 0 0 0 0 0.3" size="0.03"/>
+          <body name="l3" pos="0 0 0.3" gravcomp="1">
+            <joint name="elbow" axis="0 1 0" range="0 2.6"/>
+            <geom fromto="0 0 0 0 0 0.25" size="0.025"/>
+            <body name="l4" pos="0 0 0.25" gravcomp="1">
+              <joint name="wrist" axis="0 1 0" range="-1.8 1.8"/>
+              <geom fromto="0 0 0 0 0 0.1" size="0.02"/>
+              <geom name="pusher" type="sphere" pos="0 0 0.12" size="0.02" rgba="0.9 0.4 0.2 1"/>
+              <site name="tip" pos="0 0 0.12" size="0.005"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor joint="yaw" ctrlrange="-30 30"/>
+    <motor joint="shoulder" ctrlrange="-60 60"/>
+    <motor joint="elbow" ctrlrange="-40 40"/>
+    <motor joint="wrist" ctrlrange="-15 15"/>
+  </actuator>
+</mujoco>
